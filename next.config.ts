@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(isGitHubPages && {
+    output: "export",
+    basePath: "/speedyboxus.github.io",
+  }),
+
+  images: {
+    unoptimized: true,
+  },
+
+  cacheComponents: false,
+
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
