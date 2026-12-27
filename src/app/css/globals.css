@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./utility.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* font families */
+  --font-brand: var(--next-font-specialGothic);
+  --font-hero: var(--next-font-outfit);
+  --font-h1: var(--next-font-jakarta);
+  --font-h2: var(--next-font-manrope);
+  --font-h3: var(--next-font-nunito);
+  --font-h4: var(--next-font-dm-sans);
+  --font-body: var(--next-font-inter);
+  --font-tracking: var(--next-font-roboto-mono);
+
+  /* text size */
+  --text-hero: 2rem;
+  --text-h1: 3rem;
+  --text-h2: 2.25rem;
+  --text-h3: 1.75rem;
+  --text-h4: 1.5rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-caption: 0.875rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #fff;
+    --foreground: #000;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--next-font-shrikhand);
+}
