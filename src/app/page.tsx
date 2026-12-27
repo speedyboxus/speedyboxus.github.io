@@ -1,69 +1,136 @@
-import Image from "next/image";
+import Footer from "@/components/footer";
+import Header from "@/components/header";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Header>
+        <h2 className="font-brand text-hero font-bold">
+          <span className="text-blue-800">Speedy Box</span>{" "}
+          <span className="text-red-500">US</span>
+        </h2>
+        <Link href="#" className="text-blue-500 hover:underline font-body">
+          About Us
+        </Link>
+      </Header>
+      <section className=" bg-blue-800">
+        <div className="w-section">
+          {/* Left Side: Branding */}
+          <div className="flex w-full flex-col items-center justify-center text-center lg:w-1/2">
+            <h1 className="font-brand text-5xl text-white md:text-7xl">
+              SpeedyBox
+            </h1>
+
+            <h2 className="mt-8 max-w-lg font-hero text-2xl font-semibold text-white md:text-3xl">
+              Shop in the USA, Ship to the Philippines
+            </h2>
+
+            <p className="mt-4 max-w-md font-body text-lg text-white/90">
+              Your one-stop solution for all your shipping needs.
+            </p>
+          </div>
+
+          {/* Right Side: Login Card */}
+          <div className="mt-10 flex w-full items-center justify-center lg:mt-0 lg:w-1/2">
+            <div className="card w-full max-w-[500px] text-gray-900">
+              <div className="mb-8 flex items-center justify-between gap-4">
+                <h2 className="font-h2 text-2xl font-semibold">Log In</h2>
+              </div>
+
+              <form className="space-y-5">
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block font-body text-sm"
+                  >
+                    Email or Username
+                  </label>
+
+                  <input
+                    id="email"
+                    type="text"
+                    placeholder="Email or Username"
+                    autoComplete="username"
+                    className="w-full rounded border border-gray-300 px-4 py-3 outline-none focus:border-blue-800"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="mb-2 block font-body text-sm"
+                  >
+                    Password
+                  </label>
+
+                  <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    autoComplete="current-password"
+                    className="w-full rounded border border-gray-300 px-4 py-3 outline-none focus:border-blue-800"
+                  />
+                </div>
+
+                <div className="text-right">
+                  <Link
+                    href="/forgot-password"
+                    className="text-sm text-red-500 hover:underline"
+                  >
+                    Forgot Password?
+                  </Link>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full rounded bg-blue-800 py-3 font-body font-semibold text-white transition-colors hover:bg-blue-800"
+                >
+                  LOG IN
+                </button>
+              </form>
+
+              <div className="my-7 flex items-center gap-4">
+                <div className="h-px flex-1 bg-gray-200" />
+                <span className="text-sm text-gray-400">OR</span>
+                <div className="h-px flex-1 bg-gray-200" />
+              </div>
+
+              <div className="grid grid-cols12 gap-3">
+                <button
+                  type="button"
+                  className="rounded border border-gray-300 py-3 hover:bg-gray-50"
+                >
+                  Google
+                </button>
+              </div>
+
+              <p className="mt-8 text-center font-body text-xs text-gray-500">
+                By logging in, you agree to our{" "}
+                <Link href="/terms" className="text-blue-800">
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="text-blue-800">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+
+              <p className="mt-8 text-center font-body text-sm text-gray-500">
+                New to SpeedyBox?{" "}
+                <Link
+                  href="/signup"
+                  className="font-semibold text-blue-800 hover:underline"
+                >
+                  Sign Up
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+      <Footer />
+    </>
   );
 }

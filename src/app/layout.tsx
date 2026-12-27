@@ -1,15 +1,72 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import {
+  Shrikhand,
+  Outfit,
+  Plus_Jakarta_Sans,
+  Manrope,
+  Nunito,
+  DM_Sans,
+  Inter,
+  Roboto_Mono,
+  Special_Gothic_Expanded_One,
+} from "next/font/google";
+import "./css/globals.css";
+// Brand / Logo
+const specialGothic = Special_Gothic_Expanded_One({
   subsets: ["latin"],
+  weight: "400",
+  variable: "--next-font-specialGothic",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Hero Heading
+const outfit = Outfit({
   subsets: ["latin"],
+  variable: "--next-font-outfit",
+  display: "swap",
+});
+
+// H1 Heading
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--next-font-jakarta",
+  display: "swap",
+});
+
+// H2 Heading
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--next-font-manrope",
+  display: "swap",
+});
+
+// H3 Heading
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--next-font-nunito",
+  display: "swap",
+});
+
+// H4 Heading
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--next-font-dm-sans",
+  display: "swap",
+});
+
+// Body / Paragraph
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--next-font-inter",
+  display: "swap",
+});
+
+// Tracking Numbers
+const robotoMono = Roboto_Mono({
+  subsets: ["latin"],
+  variable: "--next-font-roboto-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -21,7 +78,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={` ${specialGothic.variable}
+          ${outfit.variable}
+          ${jakarta.variable}
+          ${manrope.variable}
+          ${nunito.variable}
+          ${dmSans.variable}
+          ${inter.variable}
+          ${robotoMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
